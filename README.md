@@ -1,11 +1,14 @@
 # check_golang_lint
-A script that runs several checks on your golang project
-## To install the different tools
-```
-go install github.com/fzipp/gocyclo/cmd/gocyclo@latest
-go install golang.org/x/tools/cmd/goimports@latest
-go install github.com/client9/misspell/cmd/misspell@latest
-go install golang.org/x/tools/go/analysis/passes/shadow/cmd/shadow@latest
-go install golang.org/x/lint/golint@latest
-go install golang.org/x/vuln/cmd/govulncheck@latest
-```
+This script shows style suggestions on your go code.
+It checks that every tool is installed (and tells you how to install it if not), and returns a non-zero exit code if any check reports a problem, while still running all of them.
+
+## Tools used
+* gocyclo
+* goimports
+* misspell
+* shadow
+* staticcheck
+* govulncheck
+
+## Installation
+Just use the script on your code, if a tool is missing the script will tell you how to install it.
