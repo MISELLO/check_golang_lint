@@ -70,9 +70,15 @@ run "go fix --diff" go fix --diff .
 echo "*** govulncheck ***"
 govuln_out=$(govulncheck ./... 2>&1)
 govuln_rc=$?
-if [ "$govuln_out" != "No vulnerabilities found." ]; then
+
+if [ "$govuln_out" = "No vulnerabilities found." ]; then
+  :
+elif [[ "$govuln_out" == *"in packages you import"* ]]; then
+  echo "Found vulnerabilities in packages you import, please run 'govulncheck -show verbose ./...' for more details."
+else
   echo "$govuln_out"
 fi
+
 if [ "$govuln_rc" -ne 0 ]; then
   echo "  [failed] govulncheck"
   fail=1
